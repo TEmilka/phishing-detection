@@ -72,3 +72,19 @@ def test_sklearn_clone():
     copied = clone(extractor)
 
     assert copied.max_features == 2000
+
+
+def test_pipeline_integration():
+    from sklearn.pipeline import Pipeline
+    from sklearn.naive_bayes import MultinomialNB
+
+    pipeline = Pipeline([
+        ("features", URLFeatureExtractor()),
+        ("classifier", MultinomialNB())
+    ])
+
+    pipeline.fit(URLS, [0, 0, 1])
+
+    predictions = pipeline.predict(URLS)
+
+    assert len(predictions) == len(URLS)

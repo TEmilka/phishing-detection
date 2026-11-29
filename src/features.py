@@ -84,7 +84,7 @@ class URLFeatureExtractor(BaseEstimator, TransformerMixin):
 
         return combined_features
 
-    def fit_transform(self, urls):
+    def fit_transform(self, urls, y=None, **fit_params):
 
         return self.fit(urls).transform(urls)
 
