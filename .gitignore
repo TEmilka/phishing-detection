@@ -5,3 +5,8 @@ data/raw/
 data/processed/
 .venv/
 .pytest_cache/
+
+results/models/*
+!results/models/svm_30000.joblib
+!results/models/nb_30000.joblib
+.pipeline_cache/
