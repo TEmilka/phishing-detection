@@ -25,7 +25,14 @@ def main():
 
     results = {}
 
-    for name in ["nb_tuned", "svm_tuned"]:
+    for name in [
+        "nb_tuned",
+        "svm_tuned",
+        "nb_10000",
+        "svm_10000",
+        "nb_30000",
+        "svm_30000"
+    ]:
         print(f"\nEvaluating: {name}", flush=True)
 
         pipeline = joblib.load(
