@@ -10,11 +10,23 @@ in the context of enterprise email security gateways.
 
 ## Threat model
 
-The attacker attempts to distribute malicious URLs through
-phishing campaigns. The classifier provides an additional
-defensive layer for identifying suspicious links.
+**Adversary profile:** Active attacker. The adversary creates
+phishing URLs and domains that impersonate banks and other
+trusted services, and modifies them to evade the filter.
 
-The experimental success criteria are:
+**Interface available to the adversary:** Black-box. The
+adversary can submit URLs to the classifier and observe the
+decision (phishing / legitimate), but has no access to the
+trained model weights or the decision threshold.
+
+**Kerckhoffs's principle:** We assume the adversary knows the
+algorithm (TF-IDF + Naive Bayes), the feature set, the source
+code and the public training dataset. The only secret is the
+trained model (its weights and decision threshold), which plays
+the role of the key. Security must not rely on hiding the method.
+
+**Success criteria** (measured on the independent test set,
+with phishing as the positive class):
 
 - F1-score > 0.92
 - False Positive Rate < 2%
@@ -90,6 +102,7 @@ Download the dataset and place it in:
     python -m src.tune
     python -m src.extended_features
     python -m src.calibrate
+    python -m src.make_figures
     python -m src.evaluate
     python -m src.error_analysis
 
