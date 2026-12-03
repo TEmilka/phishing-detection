@@ -1,0 +1,31 @@
+{
+    "initial_records": 549346,
+    "removed_duplicates": 42153,
+    "conflicting_urls": 1,
+    "invalid_domains": 817,
+    "clean_records": 506374,
+    "random_state": 42,
+    "splits": {
+        "train": {
+            "records": 366093,
+            "domains": 106026,
+            "legitimate": 286085,
+            "phishing": 80008,
+            "phishing_ratio": 0.21854556082744003
+        },
+        "val": {
+            "records": 66668,
+            "domains": 22721,
+            "legitimate": 50578,
+            "phishing": 16090,
+            "phishing_ratio": 0.24134517309653808
+        },
+        "test": {
+            "records": 73613,
+            "domains": 22721,
+            "legitimate": 56215,
+            "phishing": 17398,
+            "phishing_ratio": 0.23634412399983698
+        }
+    }
+}

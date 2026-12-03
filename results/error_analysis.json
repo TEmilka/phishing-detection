@@ -1,0 +1,8 @@
+{
+    "specificity": 0.9833852174686472,
+    "false_negative_rate": 0.15277618117024946,
+    "false_discovery_rate": 0.05958912849304581,
+    "balanced_accuracy": 0.9153045181491988,
+    "total_errors": 3592,
+    "error_rate": 0.04879572901525546
+}

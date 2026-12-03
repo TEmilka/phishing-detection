@@ -5,23 +5,25 @@ import numpy as np
 from urllib.parse import urlparse
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.preprocessing import MinMaxScaler
+from sklearn.base import BaseEstimator, TransformerMixin
 from scipy import sparse
 import pandas as pd
 import tldextract
 
 
-class URLFeatureExtractor:
+class URLFeatureExtractor(BaseEstimator, TransformerMixin):
     """Extract and combine multiple types of features from URLs."""
 
     # Keywords commonly found in phishing URLs
     PHISHING_KEYWORDS = ['login', 'verify', 'secure', 'account', 'update', 'bank', 'paypal']
 
-    def __init__(self):
+    def __init__(self, max_features=1000):
         """Initialize the feature extractor."""
+        self.max_features = max_features
         self.tfidf_vectorizer = None
         self.scaler = None
 
-    def fit(self, urls):
+    def fit(self, urls, y=None):
         """
         Fit TF-IDF vectorizer and MinMaxScaler on training URLs.
 
@@ -35,14 +37,14 @@ class URLFeatureExtractor:
         self.tfidf_vectorizer = TfidfVectorizer(
             analyzer='char',
             ngram_range=(3, 5),
-            max_features=1000,
+            max_features=self.max_features,
             lowercase=True
         )
         self.tfidf_vectorizer.fit(urls)
 
         # Fit MinMaxScaler on structural features
         structural_features = self._extract_structural_features(urls)
-        self.scaler = MinMaxScaler(feature_range=(0, 1))
+        self.scaler = MinMaxScaler(feature_range=(0, 1), clip=True)
         self.scaler.fit(structural_features)
 
         return self
@@ -78,11 +80,11 @@ class URLFeatureExtractor:
         structural_sparse = sparse.csr_matrix(scaled_structural)
 
         # Combine features
-        combined_features = sparse.hstack([tfidf_features, structural_sparse])
+        combined_features = sparse.hstack([tfidf_features, structural_sparse], format='csr')
 
         return combined_features
 
-    def fit_transform(self, urls):
+    def fit_transform(self, urls, y=None, **fit_params):
 
         return self.fit(urls).transform(urls)
 

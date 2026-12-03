@@ -1,21 +1,109 @@
-# Wykrywanie phishingu i złośliwych URL-i (TF-IDF + Naive Bayes)
+# Phishing and Malicious URL Detection Using TF-IDF and Naive Bayes
 
-## Threat Model
+## Project objective
 
-**Profil przeciwnika:** Active Attacker. Przeciwnik tworzy e-maile i domeny
-phishingowe podszywające się pod banki i modyfikuje je, aby ominąć filtr.
+Detection of phishing URLs using textual and structural
+features combined with machine learning classifiers.
 
-**Interfejs dostępny dla przeciwnika:** Black-box. Przeciwnik może przesyłać
-URL-e do klasyfikatora i obserwować decyzję (phishing / legalny), ale nie zna
-wag modelu ani danych treningowych.
+The project compares Multinomial Naive Bayes and Linear SVM
+in the context of enterprise email security gateways.
 
-**Zasada Kerckhoffsa:** Zakładamy pełną znajomość algorytmu (TF-IDF + Naive Bayes),
-architektury i kodu. Bezpieczeństwo opiera się na jakości cech, a nie na ukryciu modelu.
+## Threat model
 
-**Kryterium sukcesu:** F1-Score > 0.92 oraz FPR < 2% na zbiorze testowym.
+The attacker attempts to distribute malicious URLs through
+phishing campaigns. The classifier provides an additional
+defensive layer for identifying suspicious links.
 
+The experimental success criteria are:
 
-## Dane
-1. Pobierz dataset: https://www.kaggle.com/datasets/taruntiwarihp/phishing-site-urls
-2. Rozpakuj i umieść `phishing_site_urls.csv` w `data/raw/`.
-3. Uruchom `notebooks/01_eksploracja.ipynb` od początku do końca. Wygeneruje to `data/processed/`.
+- F1-score > 0.92
+- False Positive Rate < 2%
+
+## Dataset
+
+Source:
+https://www.kaggle.com/datasets/taruntiwarihp/phishing-site-urls
+
+- Original records: 549346
+- Clean records: 506374
+- Training records: 366093
+- Validation records: 66668
+- Test records: 73613
+
+The dataset was divided by registered domains to prevent
+domain overlap between training, validation and test sets.
+
+## Feature extraction
+
+- Character-level TF-IDF (3-5 grams)
+- Ten structural URL features
+- Shannon entropy
+- MinMax scaling
+- Sparse feature representation
+
+## Evaluated models
+
+- DummyClassifier
+- Multinomial Naive Bayes
+- Linear Support Vector Machine
+
+Hyperparameters were evaluated using five-fold grouped
+cross-validation.
+
+TF-IDF vocabulary sizes of 1000, 10000 and 30000 were compared.
+
+## Final test results
+
+Selected model: LinearSVC with 30000 TF-IDF features
+and 10 structural features.
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 0.9512 |
+| Precision | 0.9404 |
+| Recall | 0.8472 |
+| F1-score | 0.8914 |
+| False Positive Rate | 0.0166 |
+| ROC-AUC | 0.9813 |
+| Average Precision | 0.9602 |
+
+The FPR requirement was satisfied, while the required
+F1-score was not achieved.
+
+## Installation
+
+Python 3.12 was used on Ubuntu.
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements-linux.txt
+
+Download the dataset and place it in:
+
+    data/raw/phishing_site_urls.csv
+
+## Reproduction
+
+    python -m src.prepare_data
+    python -m pytest tests/ -v
+    python -m src.train
+    python -m src.tune
+    python -m src.extended_features
+    python -m src.calibrate
+    python -m src.evaluate
+    python -m src.error_analysis
+
+Hyperparameter tuning may take more than one hour.
+
+## Limitations
+
+- The dataset contains URLs rather than complete email messages.
+- Classification is based on lexical and structural information.
+- No live website content is analyzed.
+- Performance may change over time due to dataset drift.
+- The classifier should complement other security mechanisms.
+
+## Results
+
+Experimental metrics are stored in results/.
+Generated figures are stored in results/figures/.

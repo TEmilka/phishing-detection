@@ -1,0 +1,75 @@
+{
+    "feature_extraction_time_seconds": 153.65855426400003,
+    "models": {
+        "dummy": {
+            "accuracy": 0.758654826903462,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "fpr": 0.0,
+            "tn": 50578,
+            "fp": 0,
+            "fn": 16090,
+            "tp": 0,
+            "training_time_seconds": 0.06640181100010523,
+            "prediction_time_seconds": 0.0033777650000956783,
+            "feature_mode": "combined"
+        },
+        "nb_structural": {
+            "accuracy": 0.7774044519109617,
+            "precision": 0.9875195007800313,
+            "recall": 0.07868241143567434,
+            "f1": 0.14575178448077367,
+            "fpr": 0.0003163430740638222,
+            "tn": 50562,
+            "fp": 16,
+            "fn": 14824,
+            "tp": 1266,
+            "training_time_seconds": 0.0836934310000288,
+            "prediction_time_seconds": 0.0059851380001418875,
+            "feature_mode": "structural"
+        },
+        "nb_tfidf": {
+            "accuracy": 0.8493130137397252,
+            "precision": 0.7181319474519994,
+            "recall": 0.6183343691733997,
+            "f1": 0.6645070798824473,
+            "fpr": 0.0772074815137016,
+            "tn": 46673,
+            "fp": 3905,
+            "fn": 6141,
+            "tp": 9949,
+            "training_time_seconds": 0.11130134499990163,
+            "prediction_time_seconds": 0.010249293000015314,
+            "feature_mode": "tfidf"
+        },
+        "nb_combined": {
+            "accuracy": 0.8583878322433551,
+            "precision": 0.7353628318584071,
+            "recall": 0.6455562461155997,
+            "f1": 0.6875393016713552,
+            "fpr": 0.07390565067816046,
+            "tn": 46840,
+            "fp": 3738,
+            "fn": 5703,
+            "tp": 10387,
+            "training_time_seconds": 0.13122143700002198,
+            "prediction_time_seconds": 0.013727558000027784,
+            "feature_mode": "combined"
+        },
+        "svm_combined": {
+            "accuracy": 0.9214015719685607,
+            "precision": 0.8895590980899037,
+            "recall": 0.7699192044748291,
+            "f1": 0.8254264392324094,
+            "fpr": 0.03040847799438491,
+            "tn": 49040,
+            "fp": 1538,
+            "fn": 3702,
+            "tp": 12388,
+            "training_time_seconds": 7.258811329000082,
+            "prediction_time_seconds": 0.005880838000166477,
+            "feature_mode": "combined"
+        }
+    }
+}
