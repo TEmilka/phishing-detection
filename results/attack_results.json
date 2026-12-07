@@ -1,0 +1,171 @@
+{
+    "model": "svm_30000",
+    "threshold": 0.36331865137451524,
+    "test_phishing_urls": 17398,
+    "detected_before_attack": 14740,
+    "detection_rate_before_attack": 0.8472238188297505,
+    "attacks": {
+        "1_homoglyphs": {
+            "modified_urls": 14244,
+            "evaded": 1183,
+            "evasion_rate": 0.08305251333894974,
+            "mean_score_before": 3.45292649973044,
+            "mean_score_after": 3.3602582373024745,
+            "examples": [
+                {
+                    "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "modified": "реrfесtsоlutіоnоfаll.nеt/wp-content/themes/twentyten/wiresource/",
+                    "score_before": 2.433053401887531,
+                    "score_after": 2.8923299033047054
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                    "modified": "mеrсаdоlіvrе.соm.br.рrеmіоsfіdеlіdаdе2012.соm.br/confirmar/",
+                    "score_before": 5.361803487313592,
+                    "score_after": 2.216621088878829
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/",
+                    "modified": "mеrсаdоlіvrе.соm.br.рrеmіоsfіdеlіdаdе2012.соm.br/",
+                    "score_before": 5.151211485391778,
+                    "score_after": 1.281286251276541
+                }
+            ]
+        },
+        "2_hyphens_in_domain": {
+            "modified_urls": 13039,
+            "evaded": 532,
+            "evasion_rate": 0.04080067489838178,
+            "mean_score_before": 3.462986101007749,
+            "mean_score_after": 3.273866202318324,
+            "examples": [
+                {
+                    "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "modified": "perfectsol-utionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "score_before": 2.433053401887531,
+                    "score_after": 2.4424849797762245
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                    "modified": "mercad-olivre.com.br.premiosfid-elidade2012.com.br/confirmar/",
+                    "score_before": 5.361803487313592,
+                    "score_after": 4.608090755427325
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/",
+                    "modified": "mercad-olivre.com.br.premiosfid-elidade2012.com.br/",
+                    "score_before": 5.151211485391778,
+                    "score_after": 4.306008761076098
+                }
+            ]
+        },
+        "3_benign_word_padding": {
+            "modified_urls": 14740,
+            "evaded": 7338,
+            "evasion_rate": 0.49782903663500677,
+            "mean_score_before": 3.464202011349021,
+            "mean_score_after": 0.8732596524273722,
+            "examples": [
+                {
+                    "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "modified": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/wiki/en/news/music/about/index.html",
+                    "score_before": 2.433053401887531,
+                    "score_after": 0.44197185348495616
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                    "modified": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/wiki/en/news/music/about/index.html",
+                    "score_before": 5.361803487313592,
+                    "score_after": 2.7849034088762754
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/",
+                    "modified": "mercadolivre.com.br.premiosfidelidade2012.com.br/wiki/en/news/music/about/index.html",
+                    "score_before": 5.151211485391778,
+                    "score_after": 2.4020013005128766
+                }
+            ]
+        },
+        "4_subdomain_cloak": {
+            "modified_urls": 14740,
+            "evaded": 53,
+            "evasion_rate": 0.0035956580732700136,
+            "mean_score_before": 3.464202011349021,
+            "mean_score_after": 3.7323642682032263,
+            "examples": [
+                {
+                    "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "modified": "www.google.com.perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "score_before": 2.433053401887531,
+                    "score_after": 2.470302895317246
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                    "modified": "www.google.com.mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                    "score_before": 5.361803487313592,
+                    "score_after": 5.079501200914629
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/",
+                    "modified": "www.google.com.mercadolivre.com.br.premiosfidelidade2012.com.br/",
+                    "score_before": 5.151211485391778,
+                    "score_after": 4.798969037622069
+                }
+            ]
+        },
+        "5a_percent_encoding": {
+            "modified_urls": 13753,
+            "evaded": 2940,
+            "evasion_rate": 0.21377154075474442,
+            "mean_score_before": 3.5346838808359324,
+            "mean_score_after": 3.2502118287328026,
+            "examples": [
+                {
+                    "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "modified": "perfectsolutionofall.net/%77%70%2D%63%6F%6E%74%65%6E%74/%74%68%65%6D%65%73/%74%77%65%6E%74%79%74%65%6E/%77%69%72%65%73%6F%75%72%63%65/",
+                    "score_before": 2.433053401887531,
+                    "score_after": 1.9571865216431186
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                    "modified": "mercadolivre.com.br.premiosfidelidade2012.com.br/%63%6F%6E%66%69%72%6D%61%72/",
+                    "score_before": 5.361803487313592,
+                    "score_after": 5.672859438286432
+                },
+                {
+                    "original": "promusic.co/components/interbank.com/",
+                    "modified": "promusic.co/%63%6F%6D%70%6F%6E%65%6E%74%73/%69%6E%74%65%72%62%61%6E%6B%2E%63%6F%6D/",
+                    "score_before": 0.7294878083053593,
+                    "score_after": 2.7922977997268776
+                }
+            ]
+        },
+        "5b_url_shortening": {
+            "modified_urls": 14740,
+            "evaded": 15,
+            "evasion_rate": 0.0010176390773405698,
+            "mean_score_before": 3.464202011349021,
+            "mean_score_after": 2.4421973615853876,
+            "examples": [
+                {
+                    "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                    "modified": "bit.ly/OhbVrpo",
+                    "score_before": 2.433053401887531,
+                    "score_after": 1.8566937083518842
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                    "modified": "bit.ly/iVgRV5I",
+                    "score_before": 5.361803487313592,
+                    "score_after": 2.113898455022046
+                },
+                {
+                    "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/",
+                    "modified": "bit.ly/fLBcbfn",
+                    "score_before": 5.151211485391778,
+                    "score_after": 2.2497825386574406
+                }
+            ]
+        }
+    }
+}
