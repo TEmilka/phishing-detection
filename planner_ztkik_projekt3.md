@@ -72,14 +72,14 @@ Zasada: zadania odhaczamy zmieniając `[ ]` na `[x]`. Niczego nie usuwamy.
 - [x] 5.10 Commit: "Evaluation and results"
 
 ## Faza 6: Próba ataku (Analiza bezpieczeństwa)
-- [ ] 6.1 Utworzyć plik `src/attack.py`
-- [ ] 6.2 Atak 1: podmiana znaków (homoglyphs, np. cyrylica)
-- [ ] 6.3 Atak 2: wstawianie myślników w domenie
-- [ ] 6.4 Atak 3: dopychanie legalnymi słowami w ścieżce
-- [ ] 6.5 Atak 4: subdomeny-zasłony (np. google.com.evil-domain.xyz)
-- [ ] 6.6 Atak 5: kodowanie procentowe lub skracanie URL-i
-- [ ] 6.7 Dla każdego ataku policzyć odsetek, który przeszedł przez filtr
-- [ ] 6.8 Zapisać wyniki ataków do `results/attack_results.json`
+- [x] 6.1 Utworzyć plik `src/attack.py`
+- [x] 6.2 Atak 1: podmiana znaków (homoglyphs, np. cyrylica)
+- [x] 6.3 Atak 2: wstawianie myślników w domenie
+- [x] 6.4 Atak 3: dopychanie legalnymi słowami w ścieżce
+- [x] 6.5 Atak 4: subdomeny-zasłony (np. google.com.evil-domain.xyz)
+- [x] 6.6 Atak 5: kodowanie procentowe lub skracanie URL-i
+- [x] 6.7 Dla każdego ataku policzyć odsetek, który przeszedł przez filtr
+- [x] 6.8 Zapisać wyniki ataków do `results/attack_results.json`
 - [ ] 6.9 (Opcjonalnie) Adversarial training: dodać przykłady ataków do treningu
 - [ ] 6.10 (Opcjonalnie) Porównać skuteczność ataków przed i po
 - [ ] 6.11 Commit: "Attack analysis"
