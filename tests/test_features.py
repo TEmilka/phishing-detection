@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from sklearn.base import clone
-from scipy.sparse import isspmatrix_csr
+from scipy import sparse
 
 from src.features import URLFeatureExtractor
 
@@ -49,7 +49,7 @@ def test_combined_features():
 
     assert result.shape[0] == 3
     assert result.shape[1] > 10
-    assert isspmatrix_csr(result)
+    assert sparse.issparse(result) and result.format == "csr"
     assert np.all(result.data >= 0)
 
 

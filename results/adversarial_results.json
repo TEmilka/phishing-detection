@@ -1,0 +1,162 @@
+{
+    "added_attacked_urls": 77697,
+    "threshold": 0.39897726728243876,
+    "clean_test_original": {
+        "accuracy": 0.9512042709847446,
+        "precision": 0.9404108715069542,
+        "recall": 0.8472238188297505,
+        "f1": 0.8913884857281084,
+        "fpr": 0.016614782531352842
+    },
+    "clean_test_adversarial": {
+        "accuracy": 0.9515167157974814,
+        "precision": 0.9373221175131238,
+        "recall": 0.8518220485113231,
+        "f1": 0.8925291336685838,
+        "fpr": 0.01762874677577159,
+        "tn": 55224,
+        "fp": 991,
+        "fn": 2578,
+        "tp": 14820
+    },
+    "attacks": {
+        "phishing_in_test": 17398,
+        "detected_before_attack": 14820,
+        "attacks": {
+            "homoglyphs": {
+                "modified_urls": 14066,
+                "evaded": 75,
+                "evasion_rate": 0.005332006256220674,
+                "mean_score_before": 3.490623888747635,
+                "mean_score_after": 4.773175322345643,
+                "examples": [
+                    {
+                        "original": "balihdxzv.php5.cz/ooxo/iiaolup.htm",
+                        "modified": "bаlіhdхzv.рhр5.cz/ooxo/iiaolup.htm"
+                    },
+                    {
+                        "original": "www.habbocreditossinfin.moonfruit.com/",
+                        "modified": "www.hаbbосrеdіtоssіnfіn.mооnfruіt.com/"
+                    },
+                    {
+                        "original": "hjelphabbo.hemsida24.se/alla-fusk-1933637",
+                        "modified": "hjеlрhаbbо.hеmsіdа24.se/alla-fusk-1933637"
+                    }
+                ]
+            },
+            "hyphen": {
+                "modified_urls": 13943,
+                "evaded": 231,
+                "evasion_rate": 0.016567453202323747,
+                "mean_score_before": 3.490027651237075,
+                "mean_score_after": 3.651751149001921,
+                "examples": [
+                    {
+                        "original": "balihdxzv.php5.cz/ooxo/iiaolup.htm",
+                        "modified": "balihdxzv.ph-p5.cz/ooxo/iiaolup.htm"
+                    },
+                    {
+                        "original": "www.companyrentacar.com/css/_notes/index_11.htm",
+                        "modified": "www.company-rentacar.com/css/_notes/index_11.htm"
+                    },
+                    {
+                        "original": "ssl-payment-abgleich.com/",
+                        "modified": "ssl-paymen-t-abgleich.com/"
+                    }
+                ]
+            },
+            "benign_words": {
+                "modified_urls": 14820,
+                "evaded": 0,
+                "evasion_rate": 0.0,
+                "mean_score_before": 3.4922525883732565,
+                "mean_score_after": 4.652881105658181,
+                "examples": []
+            },
+            "subdomain_cloak": {
+                "modified_urls": 14820,
+                "evaded": 6,
+                "evasion_rate": 0.0004048582995951417,
+                "mean_score_before": 3.4922525883732565,
+                "mean_score_after": 4.605133940858927,
+                "examples": [
+                    {
+                        "original": "64.184.235.251/town11.pdf",
+                        "modified": "www.microsoft.com.64.184.235.251/town11.pdf"
+                    },
+                    {
+                        "original": "218.54.139.20/example/McAltLib.dll",
+                        "modified": "en.wikipedia.org.218.54.139.20/example/McAltLib.dll"
+                    },
+                    {
+                        "original": "31.41.45.23/indiana/jones.php",
+                        "modified": "www.amazon.com.31.41.45.23/indiana/jones.php"
+                    }
+                ]
+            },
+            "percent_encoding": {
+                "modified_urls": 14501,
+                "evaded": 7,
+                "evasion_rate": 0.00048272532928763534,
+                "mean_score_before": 3.5080995536297626,
+                "mean_score_after": 4.749225024966773,
+                "examples": [
+                    {
+                        "original": "www.jubileepraisechurch.org/js/",
+                        "modified": "www.jubileepraisechurch.org/%6A%73/"
+                    },
+                    {
+                        "original": "www.yingjidianyuan.org/JS/",
+                        "modified": "www.yingjidianyuan.org/%4A%53/"
+                    },
+                    {
+                        "original": "bccgsl.ca/itau/",
+                        "modified": "bccgsl.ca/%69%74%61%75/"
+                    }
+                ]
+            },
+            "control_random_padding": {
+                "modified_urls": 14820,
+                "evaded": 299,
+                "evasion_rate": 0.02017543859649123,
+                "mean_score_before": 3.4922525883732565,
+                "mean_score_after": 3.8180014859303744,
+                "examples": [
+                    {
+                        "original": "www.scahufcn5486.hut4.ru/Simplesmente/index.html",
+                        "modified": "www.scahufcn5486.hut4.ru/Simplesmente/index.html/rams/svac/uneofbi/mkgokk/ymiyni"
+                    },
+                    {
+                        "original": "dintok.com/dintok.php",
+                        "modified": "dintok.com/dintok.php/ixsy/qtjd/gjhlfja/wreibb/rjweuy"
+                    },
+                    {
+                        "original": "innovativectc.com/indxx.php",
+                        "modified": "innovativectc.com/indxx.php/rnxd/yusl/vowvndf/zfrmqk/vfrtol"
+                    }
+                ]
+            },
+            "benign_words_alt": {
+                "modified_urls": 14820,
+                "evaded": 7668,
+                "evasion_rate": 0.5174089068825911,
+                "mean_score_before": 3.4922525883732565,
+                "mean_score_after": 0.7470187182060504,
+                "examples": [
+                    {
+                        "original": "docs.google.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ",
+                        "modified": "docs.google.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ/watch/sports/story/music/city"
+                    },
+                    {
+                        "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                        "modified": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/watch/sports/story/music/city"
+                    },
+                    {
+                        "original": "promusic.co/components/interbank.com/",
+                        "modified": "promusic.co/components/interbank.com/watch/sports/story/music/city"
+                    }
+                ]
+            }
+        }
+    }
+}

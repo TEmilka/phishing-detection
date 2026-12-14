@@ -1,0 +1,13 @@
+model,attack,modified_urls,evaded,evasion_rate
+svm_30000,homoglyphs,13999,572,0.0409
+svm_30000,hyphen,13875,467,0.0337
+svm_30000,benign_words,14740,10108,0.6858
+svm_30000,subdomain_cloak,14740,1718,0.1166
+svm_30000,percent_encoding,14421,2747,0.1905
+svm_30000,control_random_padding,14740,310,0.021
+nb_30000,homoglyphs,12151,643,0.0529
+nb_30000,hyphen,12053,747,0.062
+nb_30000,benign_words,12874,9037,0.702
+nb_30000,subdomain_cloak,12874,2145,0.1666
+nb_30000,percent_encoding,12618,6028,0.4777
+nb_30000,control_random_padding,12874,403,0.0313

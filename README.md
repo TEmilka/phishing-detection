@@ -82,13 +82,50 @@ and 10 structural features.
 The FPR requirement was satisfied, while the required
 F1-score was not achieved.
 
+## Security analysis (evasion attacks)
+
+Black-box attacks from the threat model were applied to the
+phishing URLs from the test set that the model detected
+correctly (`src/attack.py`). Evasion rate = share of modified
+URLs that are no longer flagged.
+
+| Attack | LinearSVC | Naive Bayes |
+|---|---:|---:|
+| 1. Homoglyphs (Cyrillic look-alikes in host) | 4.09% | 5.29% |
+| 2. Hyphen inserted in domain | 3.37% | 6.20% |
+| 3. Padding with legitimate words in path | 68.58% | 70.20% |
+| 4. Trusted domain as subdomain | 11.66% | 16.66% |
+| 5. Percent-encoding of path | 19.05% | 47.77% |
+| Control: random padding of equal length | 2.10% | 3.13% |
+
+The most effective attack only appends words that are typical
+of legitimate URLs in the public training data. The control
+attack shows that the effect comes from the words, not from
+the change of length.
+
+### Adversarial training
+
+The LinearSVC model was retrained with one attacked copy of
+every training phishing URL (`src/adversarial_training.py`).
+
+| | Original | Adversarial |
+|---|---:|---:|
+| Clean test F1 | 0.8914 | 0.8925 |
+| Clean test FPR | 1.66% | 1.76% |
+| Attack 3 (same words) | 68.58% | 0.00% |
+| Attack 3 with other words | 44.78% | 51.74% |
+
+Adversarial training blocks the known attacks without hurting
+clean performance, but an adaptive attacker who changes the
+padding words still evades the filter about half of the time.
+
 ## Installation
 
 Python 3.12 was used on Ubuntu.
 
     python3 -m venv .venv
     source .venv/bin/activate
-    pip install -r requirements-linux.txt
+    pip install -r requirements.txt
 
 Download the dataset and place it in:
 
@@ -105,8 +142,11 @@ Download the dataset and place it in:
     python -m src.make_figures
     python -m src.evaluate
     python -m src.error_analysis
+    python -m src.attack
+    python -m src.adversarial_training
 
 Hyperparameter tuning may take more than one hour.
+Adversarial training takes several minutes.
 
 ## Limitations
 
@@ -115,6 +155,11 @@ Hyperparameter tuning may take more than one hour.
 - No live website content is analyzed.
 - Performance may change over time due to dataset drift.
 - The classifier should complement other security mechanisms.
+- Hyperparameters were tuned with 1000 TF-IDF features and
+  reused for 10000 and 30000 features.
+- Almost no URLs in the dataset contain a scheme, so the
+  HTTPS feature is nearly constant.
+- Some errors suggest label noise in the dataset.
 
 ## Results
 

@@ -1,0 +1,268 @@
+{
+    "svm_30000": {
+        "phishing_in_test": 17398,
+        "detected_before_attack": 14740,
+        "attacks": {
+            "homoglyphs": {
+                "modified_urls": 13999,
+                "evaded": 572,
+                "evasion_rate": 0.0408600614329595,
+                "mean_score_before": 3.4635612785286063,
+                "mean_score_after": 3.6876268745824072,
+                "examples": [
+                    {
+                        "original": "docs.google.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ",
+                        "modified": "dосs.gооglе.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ"
+                    },
+                    {
+                        "original": "docs.google.com/spreadsheet/viewform?formkey=dGxqZEI0eTB5N0lzMC1EbUdKdmRUamc6MQ",
+                        "modified": "dосs.gооglе.com/spreadsheet/viewform?formkey=dGxqZEI0eTB5N0lzMC1EbUdKdmRUamc6MQ"
+                    },
+                    {
+                        "original": "balihdxzv.php5.cz/ooxo/iiaolup.htm",
+                        "modified": "bаlіhdхzv.рhр5.cz/ooxo/iiaolup.htm"
+                    }
+                ]
+            },
+            "hyphen": {
+                "modified_urls": 13875,
+                "evaded": 467,
+                "evasion_rate": 0.03365765765765766,
+                "mean_score_before": 3.468750238283833,
+                "mean_score_after": 3.4104249934282636,
+                "examples": [
+                    {
+                        "original": "www.suryaphone.com/installan/login.jsp.htm",
+                        "modified": "www.surya-phone.com/installan/login.jsp.htm"
+                    },
+                    {
+                        "original": "bradtsics.org/aW12cy5raW5rQHQtb25saW5lLmRl/DEsdR/cgig8f6rm4el93x2ny",
+                        "modified": "brad-tsics.org/aW12cy5raW5rQHQtb25saW5lLmRl/DEsdR/cgig8f6rm4el93x2ny"
+                    },
+                    {
+                        "original": "packetstations.net/DHL/",
+                        "modified": "packets-tations.net/DHL/"
+                    }
+                ]
+            },
+            "benign_words": {
+                "modified_urls": 14740,
+                "evaded": 10108,
+                "evasion_rate": 0.685753052917232,
+                "mean_score_before": 3.464202011349021,
+                "mean_score_after": -0.5162532144189188,
+                "examples": [
+                    {
+                        "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                        "modified": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/wiki/news/article/people/topics"
+                    },
+                    {
+                        "original": "promusic.co/components/interbank.com/",
+                        "modified": "promusic.co/components/interbank.com/wiki/news/article/people/topics"
+                    },
+                    {
+                        "original": "docs.google.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ",
+                        "modified": "docs.google.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ/wiki/news/article/people/topics"
+                    }
+                ]
+            },
+            "subdomain_cloak": {
+                "modified_urls": 14740,
+                "evaded": 1718,
+                "evasion_rate": 0.11655359565807327,
+                "mean_score_before": 3.464202011349021,
+                "mean_score_after": 3.192137805975289,
+                "examples": [
+                    {
+                        "original": "www.suryaphone.com/installan/login.jsp.htm",
+                        "modified": "www.amazon.com.www.suryaphone.com/installan/login.jsp.htm"
+                    },
+                    {
+                        "original": "joopbv.createsend1.com/t/j-l-eurvl-l-g/",
+                        "modified": "en.wikipedia.org.joopbv.createsend1.com/t/j-l-eurvl-l-g/"
+                    },
+                    {
+                        "original": "joopbv.createsend1.com/t/j-l-eurvl-l-s/",
+                        "modified": "www.microsoft.com.joopbv.createsend1.com/t/j-l-eurvl-l-s/"
+                    }
+                ]
+            },
+            "percent_encoding": {
+                "modified_urls": 14421,
+                "evaded": 2747,
+                "evasion_rate": 0.19048609666458638,
+                "mean_score_before": 3.4851379685080373,
+                "mean_score_after": 3.3886494443680757,
+                "examples": [
+                    {
+                        "original": "www.allandmedia.com/opencart/system/Cielo/index.html",
+                        "modified": "www.allandmedia.com/%6F%70%65%6E%63%61%72%74/%73%79%73%74%65%6D/%43%69%65%6C%6F/%69%6E%64%65%78%2E%68%74%6D%6C"
+                    },
+                    {
+                        "original": "www.vanessajanemaldonado.com//wp-content/wp.secure.php",
+                        "modified": "www.vanessajanemaldonado.com//%77%70%2D%63%6F%6E%74%65%6E%74/%77%70%2E%73%65%63%75%72%65%2E%70%68%70"
+                    },
+                    {
+                        "original": "sgipromis.com/phpFormGenerator/forms/form1.html",
+                        "modified": "sgipromis.com/%70%68%70%46%6F%72%6D%47%65%6E%65%72%61%74%6F%72/%66%6F%72%6D%73/%66%6F%72%6D%31%2E%68%74%6D%6C"
+                    }
+                ]
+            },
+            "control_random_padding": {
+                "modified_urls": 14740,
+                "evaded": 310,
+                "evasion_rate": 0.02103120759837178,
+                "mean_score_before": 3.464202011349021,
+                "mean_score_after": 3.6776960819598448,
+                "examples": [
+                    {
+                        "original": "dintok.com/dintok.php",
+                        "modified": "dintok.com/dintok.php/hxnp/ryhw/puwpoza/cjhmwh/jvslpr"
+                    },
+                    {
+                        "original": "joopbv.createsend1.com/t/j-l-eurvl-l-g/",
+                        "modified": "joopbv.createsend1.com/t/j-l-eurvl-l-g/aetv/zobe/chyullm/sbtevo/lloycs"
+                    },
+                    {
+                        "original": "innovativectc.com/indxx.php",
+                        "modified": "innovativectc.com/indxx.php/imad/ywhm/yohxbgo/xydqvg/pmvjkf"
+                    }
+                ]
+            }
+        },
+        "threshold": 0.36331865137451524
+    },
+    "nb_30000": {
+        "phishing_in_test": 17398,
+        "detected_before_attack": 12874,
+        "attacks": {
+            "homoglyphs": {
+                "modified_urls": 12151,
+                "evaded": 643,
+                "evasion_rate": 0.052917455353468854,
+                "mean_score_before": 0.9789389364973561,
+                "mean_score_after": 0.9533679564066829,
+                "examples": [
+                    {
+                        "original": "docs.google.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ",
+                        "modified": "dосs.gооglе.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ"
+                    },
+                    {
+                        "original": "docs.google.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ",
+                        "modified": "dосs.gооglе.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ"
+                    },
+                    {
+                        "original": "docs.google.com/spreadsheet/viewform?formkey=dG9xR28xLUp1R2JPbmpRYjFGc2lmanc6MQ",
+                        "modified": "dосs.gооglе.com/spreadsheet/viewform?formkey=dG9xR28xLUp1R2JPbmpRYjFGc2lmanc6MQ"
+                    }
+                ]
+            },
+            "hyphen": {
+                "modified_urls": 12053,
+                "evaded": 747,
+                "evasion_rate": 0.06197627146768439,
+                "mean_score_before": 0.9793421259486781,
+                "mean_score_after": 0.9514867887972481,
+                "examples": [
+                    {
+                        "original": "docs.google.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ",
+                        "modified": "docs.goo-gle.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ"
+                    },
+                    {
+                        "original": "docs.google.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ",
+                        "modified": "docs.goo-gle.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ"
+                    },
+                    {
+                        "original": "docs.google.com/spreadsheet/viewform?formkey=dG9xR28xLUp1R2JPbmpRYjFGc2lmanc6MQ",
+                        "modified": "docs.goo-gle.com/spreadsheet/viewform?formkey=dG9xR28xLUp1R2JPbmpRYjFGc2lmanc6MQ"
+                    }
+                ]
+            },
+            "benign_words": {
+                "modified_urls": 12874,
+                "evaded": 9037,
+                "evasion_rate": 0.7019574335870747,
+                "mean_score_before": 0.9796873796446616,
+                "mean_score_after": 0.3264037681849992,
+                "examples": [
+                    {
+                        "original": "docs.google.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ",
+                        "modified": "docs.google.com/spreadsheet/viewform?formkey=dE5rVEdSV2pBdkpSRy11V3o2eDdwbnc6MQ/wiki/news/article/people/topics"
+                    },
+                    {
+                        "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                        "modified": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/wiki/news/article/people/topics"
+                    },
+                    {
+                        "original": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/",
+                        "modified": "mercadolivre.com.br.premiosfidelidade2012.com.br/confirmar/wiki/news/article/people/topics"
+                    }
+                ]
+            },
+            "subdomain_cloak": {
+                "modified_urls": 12874,
+                "evaded": 2145,
+                "evasion_rate": 0.16661488270933664,
+                "mean_score_before": 0.9796873796446616,
+                "mean_score_after": 0.857747506010114,
+                "examples": [
+                    {
+                        "original": "www.allandmedia.com/opencart/system/Cielo/index.html",
+                        "modified": "en.wikipedia.org.www.allandmedia.com/opencart/system/Cielo/index.html"
+                    },
+                    {
+                        "original": "gunsngadgets.net/webscr-sgi/member2/security/",
+                        "modified": "en.wikipedia.org.gunsngadgets.net/webscr-sgi/member2/security/"
+                    },
+                    {
+                        "original": "docs.google.com/a/poli.ufrj.br/spreadsheet/viewform?formkey=dDFNbWxwZi1VZVZ6YVY3RDl0Tm9YQXc6MQ",
+                        "modified": "en.wikipedia.org.docs.google.com/a/poli.ufrj.br/spreadsheet/viewform?formkey=dDFNbWxwZi1VZVZ6YVY3RDl0Tm9YQXc6MQ"
+                    }
+                ]
+            },
+            "percent_encoding": {
+                "modified_urls": 12618,
+                "evaded": 6028,
+                "evasion_rate": 0.4777302266603265,
+                "mean_score_before": 0.9795943898506292,
+                "mean_score_after": 0.6444830863847167,
+                "examples": [
+                    {
+                        "original": "perfectsolutionofall.net/wp-content/themes/twentyten/wiresource/",
+                        "modified": "perfectsolutionofall.net/%77%70%2D%63%6F%6E%74%65%6E%74/%74%68%65%6D%65%73/%74%77%65%6E%74%79%74%65%6E/%77%69%72%65%73%6F%75%72%63%65/"
+                    },
+                    {
+                        "original": "promusic.co/components/interbank.com/",
+                        "modified": "promusic.co/%63%6F%6D%70%6F%6E%65%6E%74%73/%69%6E%74%65%72%62%61%6E%6B%2E%63%6F%6D/"
+                    },
+                    {
+                        "original": "www.allandmedia.com/opencart/system/Cielo/index.html",
+                        "modified": "www.allandmedia.com/%6F%70%65%6E%63%61%72%74/%73%79%73%74%65%6D/%43%69%65%6C%6F/%69%6E%64%65%78%2E%68%74%6D%6C"
+                    }
+                ]
+            },
+            "control_random_padding": {
+                "modified_urls": 12874,
+                "evaded": 403,
+                "evasion_rate": 0.03130340220599658,
+                "mean_score_before": 0.9796873796446616,
+                "mean_score_after": 0.9695437695649431,
+                "examples": [
+                    {
+                        "original": "bradtsics.org/aW12cy5raW5rQHQtb25saW5lLmRl/DEsdR/cgig8f6rm4el93x2ny",
+                        "modified": "bradtsics.org/aW12cy5raW5rQHQtb25saW5lLmRl/DEsdR/cgig8f6rm4el93x2ny/rjuj/phzz/vmjocwb/fonpog/ktekwk"
+                    },
+                    {
+                        "original": "bradtsics.org/aW5keWdvYXJ0d2VhckB0LW9ubGluZS5kZQ==/DEsdR/cgip54nl3fs2aze7dr",
+                        "modified": "bradtsics.org/aW5keWdvYXJ0d2VhckB0LW9ubGluZS5kZQ==/DEsdR/cgip54nl3fs2aze7dr/xkgy/fpqo/pjpacmq/ohgslb/bjptuv"
+                    },
+                    {
+                        "original": "vkontakteky.ru/",
+                        "modified": "vkontakteky.ru/ameb/vbgi/yzfjvie/bwzjgy/rblodt"
+                    }
+                ]
+            }
+        },
+        "threshold": 0.7449347764053332
+    }
+}
