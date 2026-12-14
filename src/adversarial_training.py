@@ -130,6 +130,20 @@ def main():
     phishing_urls = test.loc[test["Label"] == 1, "URL"].to_numpy(dtype=object)
     attack_results = attack.run_attacks(pipeline, threshold, phishing_urls)
 
+    # The same alternative-words attack against the original model,
+    # for a fair before/after comparison
+    print("\nAlternative words against the original model:", flush=True)
+    original_pipeline = joblib.load(MODELS / "svm_30000.joblib")
+    with open(RESULTS / "calibration_metrics.json") as file:
+        original_threshold = json.load(file)["svm_30000"]["threshold"]
+
+    all_attacks = attack.ATTACKS
+    attack.ATTACKS = {"benign_words_alt": attack_benign_words_alt}
+    original_alt = attack.run_attacks(
+        original_pipeline, original_threshold, phishing_urls
+    )["attacks"]["benign_words_alt"]
+    attack.ATTACKS = all_attacks
+
     output = {
         "added_attacked_urls": len(augmented),
         "threshold": threshold,
@@ -139,6 +153,7 @@ def main():
         },
         "clean_test_adversarial": clean_metrics,
         "attacks": attack_results,
+        "original_model_benign_words_alt": original_alt,
     }
 
     with open(RESULTS / "adversarial_results.json", "w", encoding="utf-8") as file:

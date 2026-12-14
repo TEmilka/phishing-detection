@@ -158,5 +158,26 @@
                 ]
             }
         }
+    },
+    "original_model_benign_words_alt": {
+        "modified_urls": 14740,
+        "evaded": 6600,
+        "evasion_rate": 0.44776119402985076,
+        "mean_score_before": 3.464202011349021,
+        "mean_score_after": 1.1272048458175543,
+        "examples": [
+            {
+                "original": "promusic.co/components/interbank.com/",
+                "modified": "promusic.co/components/interbank.com/watch/sports/story/music/city"
+            },
+            {
+                "original": "docs.google.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ",
+                "modified": "docs.google.com/a/unmsm.edu.pe/spreadsheet/viewform?formkey=dEZoOXQwTzFkaUJCRTdhVlA3cTAyV1E6MQ/watch/sports/story/music/city"
+            },
+            {
+                "original": "www.allandmedia.com/opencart/system/Cielo/index.html",
+                "modified": "www.allandmedia.com/opencart/system/Cielo/index.html/watch/sports/story/music/city"
+            }
+        ]
     }
 }

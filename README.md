@@ -144,6 +144,7 @@ Download the dataset and place it in:
     python -m src.error_analysis
     python -m src.attack
     python -m src.adversarial_training
+    python -m src.make_report_figures
 
 Hyperparameter tuning may take more than one hour.
 Adversarial training takes several minutes.
@@ -165,3 +166,4 @@ Adversarial training takes several minutes.
 
 Experimental metrics are stored in results/.
 Generated figures are stored in results/figures/.
+The IEEE report and its figures are stored in report/.
